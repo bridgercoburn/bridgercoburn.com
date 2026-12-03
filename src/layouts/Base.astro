@@ -1,12 +1,9 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/wdth.css';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/jetbrains-mono';
 import '../kit/kit.css';
 import '../styles/site.css';
-import { Image } from 'astro:assets';
 import Seo from '../kit/Seo.astro';
-import Lightbox from '../kit/Lightbox.astro';
-import logo from '../assets/logo.png';
 import site from '../site';
 
 interface Props {
@@ -26,14 +23,11 @@ const { title, description, jsonLd, noindex } = Astro.props;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="top__brand" href="/" aria-label="Bridger Coburn home">
-        <Image src={logo} alt="" width={42} height={42} loading="eager" />
-        <span>Bridger Coburn</span>
-      </a>
+      <a class="top__brand" href="/" aria-label="Bridger Coburn home">Bridger <b>Coburn</b></a>
       <nav class="top__nav" aria-label="Main">
         <a href="/#experience">Experience</a>
         <a href="/#projects">Projects</a>
-        <a href="/#coaching">Coaching</a>
+        <a href="/#skills">Skills</a>
         <a href="/#contact">Contact</a>
       </nav>
     </header>
@@ -44,10 +38,9 @@ const { title, description, jsonLd, noindex } = Astro.props;
 
     <footer class="foot">
       <div class="foot__inner">
-        <span>© {new Date().getFullYear()} Bridger Coburn, {site.location}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>© {new Date().getFullYear()} Bridger Coburn</span>
+        <span>{site.location}</span>
       </div>
     </footer>
-    <Lightbox />
   </body>
 </html>

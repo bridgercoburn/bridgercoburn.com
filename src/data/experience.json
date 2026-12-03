@@ -75,30 +75,87 @@
       "title": "Volunteer Missionary",
       "where": "Two years of full-time service",
       "years": "2016 to 2018",
-      "points": ["Led and mentored volunteer teams, set goals, and adjusted outreach to what was working."]
+      "points": [
+        "Led and mentored volunteer teams, set goals, and adjusted outreach to what was working."
+      ]
     },
     {
       "title": "Lifeguard and Tennis Coach",
       "where": "Country club",
       "years": "2014 to 2016",
-      "points": ["Kept the pool safe and ran junior tennis lessons, drills and court time."]
+      "points": [
+        "Kept the pool safe and ran junior tennis lessons, drills and court time."
+      ]
     }
   ],
   "stats": [
-    { "label": "Gross retention", "value": "92%" },
-    { "label": "Net revenue retention", "value": "108%" },
-    { "label": "Growth in existing accounts", "value": "18%" },
-    { "label": "Days to first real adoption", "value": "45 → 21" },
-    { "label": "Revenue closed in solar sales", "value": "$7M+" },
-    { "label": "Appointments set in one day, a company record", "value": "16" },
-    { "label": "Largest team managed", "value": "25" }
+    {
+      "label": "Gross retention",
+      "value": "92%"
+    },
+    {
+      "label": "Net revenue retention",
+      "value": "108%"
+    },
+    {
+      "label": "Growth in existing accounts",
+      "value": "18%"
+    },
+    {
+      "label": "Days to first real adoption",
+      "value": "45 → 21"
+    },
+    {
+      "label": "Revenue closed in solar sales",
+      "value": "$7M+"
+    },
+    {
+      "label": "Appointments set in one day, a company record",
+      "value": "16"
+    },
+    {
+      "label": "Largest team managed",
+      "value": "25"
+    }
   ],
-  "skills": ["Client retention", "Renewals", "Onboarding", "Upsell and expansion", "Account strategy", "Quarterly business reviews", "Salesforce", "HubSpot", "Account analytics", "Team building", "Marketing", "Software development"],
+  "skills": [
+    "Client retention",
+    "Renewals",
+    "Onboarding",
+    "Upsell and expansion",
+    "Account strategy",
+    "Quarterly business reviews",
+    "Salesforce",
+    "HubSpot",
+    "Account analytics",
+    "Team building",
+    "Marketing",
+    "Software development"
+  ],
   "projects": [
-    { "id": "northridge", "name": "Northridge Tennis", "url": "https://northridgetennis.com", "what": "The home of the teams I coach: rosters, schedules, sign-ups, sponsors and a team store." },
-    { "id": "exilebrands", "name": "Exile Brands", "url": "https://exilebrands.com", "what": "My company. Racket sports, software and branding under one roof." },
-    { "id": "exileracketsports", "name": "Exile Racket Sports", "url": "https://exileracketsports.com", "what": "Racket stringing with online ordering. I string every racket myself." },
-    { "id": "prove", "name": "Prove", "url": "https://www.proveapp.com", "what": "An accountability app I'm building. Prove you did the thing, or pay." },
-    { "id": "actualmormons", "name": "Actual Mormons", "url": "https://actualmormons.com", "what": "Where I write and podcast about Latter-day Saint history and belief." }
+    {
+      "id": "northridge",
+      "name": "Northridge Tennis",
+      "url": "https://northridgetennis.com",
+      "what": "Website and sign-up system for the tennis programs I coach: rosters, schedules, sponsors and a team store."
+    },
+    {
+      "id": "exilebrands",
+      "name": "Exile Brands",
+      "url": "https://exilebrands.com",
+      "what": "The parent company for my racket stringing, software and branding work."
+    },
+    {
+      "id": "exileracketsports",
+      "name": "Exile Racket Sports",
+      "url": "https://exileracketsports.com",
+      "what": "A racket stringing service with online ordering."
+    },
+    {
+      "id": "prove",
+      "name": "Prove",
+      "url": "https://www.proveapp.com",
+      "what": "An accountability app in development. Users prove a task is done or forfeit a stake."
+    }
   ]
 }

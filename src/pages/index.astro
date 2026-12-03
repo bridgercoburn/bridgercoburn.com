@@ -1,16 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../kit/Photo.astro';
-import Scroller from '../kit/Scroller.astro';
-import { series } from '../kit/photos';
 import data from '../data/experience.json';
-import photos from '../photos.json';
 import site from '../site';
 
-const coaching = series('coaching', photos.series.coaching.count);
-const life = series('life', photos.series.life.count);
-const c = photos.series.coaching;
-const l = photos.series.life;
+const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -27,68 +21,51 @@ const jsonLd = {
 ---
 
 <Base jsonLd={jsonLd}>
-  <section class="hero on-court">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <h1>Hi, I'm Bridger<span class="ball" aria-hidden="true"></span></h1>
-        <p class="lede">I keep software customers happy for a living, coach two high school tennis teams, and build apps and websites on the side.</p>
-        <div class="hero__actions">
-          <a class="btn btn--ball" href="#experience">See my experience</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
+  <section class="hero">
+    <div class="hero__photo"><Photo id="hero" eager sizes="100vw" /></div>
+    <div class="wrap hero__copy">
+      <p class="hero__role">Customer Success Manager / {site.location}</p>
+      <h1>Bridger <b>Coburn</b></h1>
+      <p class="lede">Eight years in customer-facing sales and account management, the last two managing a $1.2M book of software accounts. Degree in IT Management.</p>
+      <div class="hero__actions">
+        <a class="btn btn--fill" href="#experience">Experience</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
-      <div class="service-box"><Photo id="portrait" eager sizes="(min-width: 54rem) 35vw, 24rem" /></div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2>What I do</h2>
-      <ul class="boxes">
-        <li>
-          <Photo id="work-customers" sizes="(min-width: 52rem) 30vw, 92vw" />
-          <h3>Keep and grow customers</h3>
-          <p>Eight years in customer-facing work, the last two owning renewals and expansion for a book of software accounts.</p>
-        </li>
-        <li>
-          <Photo id="work-coaching" sizes="(min-width: 52rem) 30vw, 92vw" />
-          <h3>Coach teams</h3>
-          <p>Head coach of a boys and a girls varsity tennis program, and before that a manager of 25 sales setters.</p>
-        </li>
-        <li>
-          <Photo id="work-building" sizes="(min-width: 52rem) 30vw, 92vw" />
-          <h3>Build things</h3>
-          <p>A degree in IT management and a habit of shipping: apps, websites and a small company of my own.</p>
-        </li>
+      <h2>Overview</h2>
+      <p class="lede" style="margin-top:1.25rem">I build lasting client relationships, drive product adoption and find expansion opportunities. I work in Salesforce, HubSpot and modern customer success tooling, and I have hands-on experience in software development, marketing and team leadership.</p>
+      <ul class="metrics">
+        {data.stats.map((s) => <li><b>{s.value}</b><span>{s.label}</span></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="band on-court">
-    <div class="wrap stats">
-      <div class="stats__intro">
-        <h2>Match stats</h2>
-        <p class="lede">The numbers behind the résumé, from customer success and sales.</p>
-      </div>
-      <table class="stat-table">
-        <tbody>
-          {data.stats.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}
-        </tbody>
-      </table>
+  <section class="break">
+    <div class="break__photo"><Photo id="break-work" sizes="100vw" /></div>
+    <div class="wrap break__copy">
+      <h2>Retention first</h2>
+      <p class="lede">92% gross retention and 108% net revenue retention, from flagging at-risk accounts in usage data before renewal.</p>
     </div>
   </section>
 
-  <section class="band" id="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-      <p class="lede" style="margin-top:1rem">Newest first. Open any role for the details.</p>
-      <div class="rally">
+  <section class="band band--light" id="experience">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2>Experience</h2>
+        <p class="lede">Newest first. Select a role for details.</p>
+      </div>
+      <div class="roles">
         {
           data.roles.map((role, i) => (
-            <details class="shot" data-now={role.now ? '' : undefined} open={i === 0}>
+            <details class="role" open={i === 0}>
               <summary>
                 <strong>{role.title}</strong>
-                <span>{role.where}, {role.years}</span>
+                <time>{role.years}</time>
+                <span>{role.where}</span>
               </summary>
               <ul>{role.points.map((p) => <li>{p}</li>)}</ul>
             </details>
@@ -98,17 +75,19 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="band" id="projects" style="padding-top:0">
+  <section class="band" id="projects">
     <div class="wrap">
-      <h2>Things I've built</h2>
+      <h2>Projects</h2>
+      <p class="lede" style="margin-top:1.25rem">Websites and software I designed, built and run.</p>
       <div class="projects">
         {
           data.projects.map((p) => (
             <a class="project" href={p.url}>
-              <Photo id={`project-${p.id}`} alt="" sizes="(min-width: 46rem) 45vw, 92vw" />
+              <div class="project__art"><Photo id={`project-${p.id}`} alt="" sizes="(min-width: 52rem) 55vw, 92vw" /></div>
               <div class="project__copy">
                 <h3>{p.name}</h3>
                 <p>{p.what}</p>
+                <span>{host(p.url)}</span>
               </div>
             </a>
           ))
@@ -117,46 +96,35 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="band on-court" id="coaching">
-    <div class="wrap split-head">
-      <h2>On the court</h2>
-      <p class="lede">I coach the boys and girls varsity teams at Northridge High School. Practices, lineups, travel, fundraising, and the occasional pep talk.</p>
+  <section class="break">
+    <div class="break__photo"><Photo id="break-court" sizes="100vw" /></div>
+    <div class="wrap break__copy">
+      <h2>Head tennis coach</h2>
+      <p class="lede">I lead the boys and girls varsity programs at Northridge High School: player development, scheduling, travel, fundraising and budget.</p>
     </div>
-    <Scroller label="Coaching photos" class="row">
-      {coaching.map((id, i) => <Photo id={id} w={c.w} h={c.h} note={c.note} alt={`Coaching photo ${i + 1}`} sizes="19rem" zoom />)}
-    </Scroller>
-  </section>
-  <div class="wide"><Photo id="team" sizes="100vw" /></div>
-
-  <section class="band">
-    <div class="wrap split-head">
-      <h2>Off the court</h2>
-      <p class="lede">Home is {site.location}, with my wife and a small dog who thinks he's on the team.</p>
-    </div>
-    <Scroller label="Photos from life outside work" class="row">
-      {life.map((id, i) => <Photo id={id} w={l.w} h={l.h} note={l.note} alt={`Life outside work, photo ${i + 1}`} sizes="19rem" zoom />)}
-    </Scroller>
   </section>
 
-  <section class="band" style="padding-top:0">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <ul class="chips">{data.skills.map((s) => <li>{s}</li>)}</ul>
-      <div class="school">
-        <h3>Bachelor of Science, IT Management</h3>
-        <p>Western Governors University</p>
+  <section class="band band--light" id="skills">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2>Skills</h2>
+        <div class="school">
+          <h3>B.S. IT Management</h3>
+          <p>Western Governors University</p>
+        </div>
       </div>
+      <ul class="skills">{data.skills.map((s) => <li>{s}</li>)}</ul>
     </div>
   </section>
 
-  <section class="band on-court" id="contact">
+  <section class="band band--night" id="contact">
     <div class="wrap contact">
       <div>
-        <h2>Let's talk</h2>
-        <p class="lede">Hiring for customer success or account management? I'd like to hear about it.</p>
+        <h2>Contact</h2>
+        <p class="lede">Open to Customer Success Manager and Account Manager roles.</p>
       </div>
       <div class="hero__actions">
-        <a class="btn btn--ball" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn--fill" href={`mailto:${site.email}`}>{site.email}</a>
         {site.linkedin && <a class="btn" href={site.linkedin} rel="me noopener">LinkedIn</a>}
       </div>
     </div>
