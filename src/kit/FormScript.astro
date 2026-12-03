@@ -1,0 +1,51 @@
+---
+// Sends any <form data-form> to the site's own /api without leaving the page.
+// data-next="/thanks/" goes to that page after sending; otherwise the form
+// shows data-done text in its [data-form-status] element.
+---
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
+    const started = Date.now();
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const say = (text: string, state: string) => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const data: Record<string, unknown> = {};
+      new FormData(form).forEach((value, key) => {
+        data[key] = key in data ? [data[key], value].flat() : value;
+      });
+      data._elapsed = Date.now() - started;
+      const label = button?.textContent ?? '';
+      if (button) {
+        button.disabled = true;
+        button.textContent = button.dataset.busy ?? 'Sending';
+      }
+      say('', '');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || 'That did not go through. Try again in a minute.');
+        if (form.dataset.next) {
+          location.assign(form.dataset.next);
+          return;
+        }
+        form.reset();
+        say(out.already ? (form.dataset.already ?? form.dataset.done ?? 'Sent.') : (form.dataset.done ?? 'Sent.'), 'ok');
+      } catch (err) {
+        say((err as Error).message, 'error');
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = label;
+        }
+      }
+    });
+  });
+</script>

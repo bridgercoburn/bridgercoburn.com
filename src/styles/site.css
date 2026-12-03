@@ -1,0 +1,506 @@
+/* Bridger Coburn. A tennis court: hard-court green, line white, a maroon polo, one optic-yellow ball. */
+:root {
+  --court: #1e5a45;
+  --court-deep: #174636;
+  --line: #f6f5ee;
+  --clay: #8c2f39;
+  --ball: #dcef4a;
+  --ink: #11241c;
+  --moss: #45574e;
+  --focus: #11241c;
+  --ph-a: #cfd6cf;
+  --ph-b: #c2cbc3;
+  --display: 'Bricolage Grotesque Variable', 'Trebuchet MS', sans-serif;
+  --body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --wrap: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --stripe: 4px;
+}
+body {
+  background: var(--line);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  font-variation-settings: 'wdth' 88;
+}
+h2 {
+  font-size: clamp(2.3rem, 5vw, 3.75rem);
+}
+h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+}
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.band {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.on-court {
+  background: var(--court);
+  color: var(--line);
+  --focus: var(--ball);
+  --ph-a: #2a6a53;
+  --ph-b: #24614b;
+  --ph-ink: #e9f0ea;
+}
+.lede {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  max-width: 38rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: var(--stripe) solid currentColor;
+  font: 700 1.0625rem/1 var(--body);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--line);
+}
+.on-court .btn:hover {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--court-deep);
+}
+.btn--ball {
+  background: var(--ball);
+  border-color: var(--ball);
+  color: var(--ink);
+}
+
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.9rem var(--gutter);
+  background: var(--court);
+  color: var(--line);
+  --focus: var(--ball);
+}
+.top__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  font: 700 1.4rem/1 var(--display);
+  letter-spacing: -0.02em;
+}
+.top__brand img {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.top__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.6rem;
+  font-weight: 600;
+}
+.top__nav a {
+  text-decoration: none;
+  padding-block: 0.35rem;
+  border-bottom: 3px solid transparent;
+}
+.top__nav a:hover {
+  border-color: var(--ball);
+}
+
+/* Hero: the photo sits in a service box drawn with court lines */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 9vw, 7rem);
+}
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  background: var(--line);
+  opacity: 0.9;
+}
+/* baseline */
+.hero::before {
+  left: 0;
+  right: 0;
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  height: var(--stripe);
+}
+/* centre mark */
+.hero::after {
+  left: 50%;
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  width: var(--stripe);
+  height: 2.5rem;
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.hero__copy > * + * {
+  margin-top: 1.5rem;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.hero h1 {
+  position: relative;
+  display: inline-block;
+}
+.ball {
+  position: absolute;
+  right: -0.5em;
+  bottom: 0.13em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--ball);
+  animation: bounce 1.6s cubic-bezier(0.3, 0, 0.3, 1) 0.3s both;
+}
+@keyframes bounce {
+  0% {
+    translate: 2.5em -3em;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    translate: 0.9em 0.55em;
+  }
+  70% {
+    translate: 0.3em -0.35em;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.service-box {
+  border: var(--stripe) solid var(--line);
+  padding: clamp(0.6rem, 1.5vw, 1rem);
+}
+@media (max-width: 54rem) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .service-box {
+    max-width: 24rem;
+  }
+  .ball {
+    display: none;
+  }
+}
+
+/* What I do: three boxes divided by lines, like the service boxes */
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: var(--stripe) solid var(--ink);
+  margin-top: 2.5rem;
+}
+.boxes > li {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-left: var(--stripe) solid var(--ink);
+}
+.boxes > li:first-child {
+  border-left: 0;
+}
+.boxes h3 {
+  margin-top: 1.25rem;
+}
+.boxes p {
+  margin-top: 0.6rem;
+  color: var(--moss);
+}
+@media (max-width: 52rem) {
+  .boxes {
+    grid-template-columns: 1fr;
+  }
+  .boxes > li {
+    border-left: 0;
+    border-top: var(--stripe) solid var(--ink);
+  }
+  .boxes > li:first-child {
+    border-top: 0;
+  }
+}
+
+/* Match stats, set like the stats card after a match */
+.stats {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.stats__intro > * + * {
+  margin-top: 1.25rem;
+}
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.stat-table tr {
+  border-bottom: 2px solid rgb(246 245 238 / 0.35);
+}
+.stat-table th {
+  text-align: left;
+  font-weight: 500;
+  padding: 0.9rem 1rem 0.9rem 0;
+}
+.stat-table td {
+  text-align: right;
+  white-space: nowrap;
+  font: 700 clamp(1.6rem, 3vw, 2.25rem) / 1 var(--display);
+  color: var(--ball);
+  padding: 0.9rem 0;
+}
+@media (max-width: 52rem) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Experience: a rally across the net */
+.rally {
+  position: relative;
+  margin-top: 3rem;
+}
+.rally::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--stripe);
+  translate: -50% 0;
+  background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 12px);
+}
+.shot {
+  position: relative;
+  width: calc(50% - 2.5rem);
+  margin-bottom: 1.5rem;
+  border: var(--stripe) solid var(--ink);
+  background: #fff;
+}
+.shot:nth-child(even) {
+  margin-left: auto;
+}
+.shot::after {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ink);
+  right: calc(-2.5rem - 0.5rem - var(--stripe));
+}
+.shot:nth-child(even)::after {
+  right: auto;
+  left: calc(-2.5rem - 0.5rem - var(--stripe));
+}
+.shot[data-now]::after {
+  background: var(--ball);
+  box-shadow: 0 0 0 var(--stripe) var(--ink);
+}
+.shot summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 3rem 1.1rem 1.25rem;
+  position: relative;
+}
+.shot summary::-webkit-details-marker {
+  display: none;
+}
+.shot summary::after {
+  content: '+';
+  position: absolute;
+  right: 1rem;
+  top: 0.9rem;
+  font: 700 1.75rem/1 var(--display);
+}
+.shot[open] summary::after {
+  content: '−';
+}
+.shot summary strong {
+  display: block;
+  font: 700 1.4rem/1.15 var(--display);
+  letter-spacing: -0.015em;
+}
+.shot summary span {
+  display: block;
+  color: var(--moss);
+  margin-top: 0.2rem;
+}
+.shot ul {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem 2.4rem;
+}
+.shot li + li {
+  margin-top: 0.5rem;
+}
+@media (max-width: 52rem) {
+  .rally::before {
+    left: 0.5rem;
+  }
+  .shot,
+  .shot:nth-child(even) {
+    width: auto;
+    margin-left: 2.25rem;
+  }
+  .shot::after,
+  .shot:nth-child(even)::after {
+    left: calc(-1.75rem - 0.5rem - var(--stripe));
+    right: auto;
+  }
+}
+
+/* Projects: large image links */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 2.5rem;
+}
+.project {
+  display: block;
+  text-decoration: none;
+  border: var(--stripe) solid var(--ink);
+  background: #fff;
+  transition: translate 0.2s, box-shadow 0.2s;
+}
+.project:first-child {
+  grid-column: 1 / -1;
+}
+.project:hover {
+  translate: -4px -4px;
+  box-shadow: 8px 8px 0 var(--court);
+}
+.project__copy {
+  padding: 1.1rem 1.25rem 1.3rem;
+  border-top: var(--stripe) solid var(--ink);
+}
+.project__copy p {
+  margin-top: 0.35rem;
+  color: var(--moss);
+}
+.project:first-child .photo {
+  aspect-ratio: 21 / 9;
+}
+@media (max-width: 46rem) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Coaching and life: photo rows */
+.split-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+@media (max-width: 52rem) {
+  .split-head {
+    grid-template-columns: 1fr;
+  }
+}
+.row {
+  --scroll-item: min(72vw, 19rem);
+  padding-left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+}
+.row .scroller__nav {
+  padding-right: var(--gutter);
+}
+.row .photo {
+  border: var(--stripe) solid currentColor;
+}
+.wide .photo {
+  max-height: 32rem;
+}
+
+/* Skills */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.chips li {
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+  background: #fff;
+}
+.school {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--stripe) solid var(--ink);
+  max-width: 40rem;
+}
+
+/* Contact */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.contact > div > * + * {
+  margin-top: 1rem;
+}
+
+.note-page {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 4rem var(--gutter);
+}
+
+/* Footer */
+.foot {
+  background: var(--court-deep);
+  color: var(--line);
+  padding: 2rem var(--gutter);
+  --focus: var(--ball);
+}
+.foot__inner {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  font-size: 1rem;
+}

@@ -1,11 +1,14 @@
 // Cloudflare settings for bridgercoburn.com.
-// Each push to main runs `npm run build`, then `npx wrangler deploy` publishes out/.
+// Each push to the production branch runs `npm run build`, then `npx wrangler deploy` publishes dist/.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bridgercoburn-com",
-  "compatibility_date": "2026-06-01",
+  "compatibility_date": "2026-11-01",
+  // Builds the site before every deploy, so a deploy can never publish a stale or missing dist/.
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": "./out",
+    "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "observability": { "enabled": true }
 }

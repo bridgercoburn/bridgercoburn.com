@@ -1,0 +1,104 @@
+{
+  "note": "The timeline on the home page, newest first. No employer names, by choice. 'now': true marks a current role.",
+  "roles": [
+    {
+      "title": "Customer Success Manager",
+      "where": "Developer training platform, B2B software",
+      "years": "2024 to now",
+      "now": true,
+      "points": [
+        "Own the full lifecycle for about 40 accounts and $1.2M in annual recurring revenue, from onboarding through renewal and expansion.",
+        "The only US-based team member, running the whole North American book across an eight-hour time zone gap.",
+        "Delivered 92% gross retention and 108% net revenue retention by spotting at-risk accounts in usage data before renewal.",
+        "Grew existing accounts 18% through seat expansion and upsell into neighboring teams.",
+        "Built the onboarding and health-scoring playbook the whole team now uses, cutting time to first real adoption from 45 days to 21."
+      ]
+    },
+    {
+      "title": "Founder",
+      "where": "Exile Brands, my own company",
+      "years": "2025 to now",
+      "now": true,
+      "points": [
+        "Started and run a Utah company with three arms: racket sports, software, and photography and branding.",
+        "Handle everything from entity setup and budgeting to product builds, client work and marketing."
+      ]
+    },
+    {
+      "title": "Head Tennis Coach, boys and girls",
+      "where": "High school varsity programs",
+      "years": "2024 to now",
+      "now": true,
+      "points": [
+        "Lead both varsity programs: player development, daily practices, match schedules and season planning.",
+        "Run the operation behind the teams: travel, fundraising, budget, parent communication and social media."
+      ]
+    },
+    {
+      "title": "Sales Representative",
+      "where": "Residential solar",
+      "years": "2022 to 2024",
+      "points": [
+        "Ran consultative sales from first pitch to close on custom solar and battery systems.",
+        "Closed five or more deals a month and regularly hit 200 to 300% of quota."
+      ]
+    },
+    {
+      "title": "Setter Manager",
+      "where": "Residential solar",
+      "years": "2021 to 2022",
+      "points": [
+        "Managed and coached a team of 15 to 25 appointment setters through one-on-ones, team meetings and incentives.",
+        "Hired, trained and tracked performance to raise lead conversion."
+      ]
+    },
+    {
+      "title": "Appointment Setter",
+      "where": "Residential solar",
+      "years": "2018 to 2021",
+      "points": [
+        "Set company records for most appointments in a day (16) and in a week (62), while part-time.",
+        "Consistently passed 15 kept appointments a month through door-to-door outreach."
+      ]
+    },
+    {
+      "title": "Marketing Intern, twice",
+      "where": "Consumer products and housing",
+      "years": "2020 to 2021",
+      "points": [
+        "Managed a $250,000 marketing project across paid ads and organic growth.",
+        "Ran and tuned paid campaigns on Facebook, Amazon and Google.",
+        "Co-launched a door-to-door sales program and built a company's social presence from scratch."
+      ]
+    },
+    {
+      "title": "Volunteer Missionary",
+      "where": "Two years of full-time service",
+      "years": "2016 to 2018",
+      "points": ["Led and mentored volunteer teams, set goals, and adjusted outreach to what was working."]
+    },
+    {
+      "title": "Lifeguard and Tennis Coach",
+      "where": "Country club",
+      "years": "2014 to 2016",
+      "points": ["Kept the pool safe and ran junior tennis lessons, drills and court time."]
+    }
+  ],
+  "stats": [
+    { "label": "Gross retention", "value": "92%" },
+    { "label": "Net revenue retention", "value": "108%" },
+    { "label": "Growth in existing accounts", "value": "18%" },
+    { "label": "Days to first real adoption", "value": "45 → 21" },
+    { "label": "Revenue closed in solar sales", "value": "$7M+" },
+    { "label": "Appointments set in one day, a company record", "value": "16" },
+    { "label": "Largest team managed", "value": "25" }
+  ],
+  "skills": ["Client retention", "Renewals", "Onboarding", "Upsell and expansion", "Account strategy", "Quarterly business reviews", "Salesforce", "HubSpot", "Account analytics", "Team building", "Marketing", "Software development"],
+  "projects": [
+    { "id": "northridge", "name": "Northridge Tennis", "url": "https://northridgetennis.com", "what": "The home of the teams I coach: rosters, schedules, sign-ups, sponsors and a team store." },
+    { "id": "exilebrands", "name": "Exile Brands", "url": "https://exilebrands.com", "what": "My company. Racket sports, software and branding under one roof." },
+    { "id": "exileracketsports", "name": "Exile Racket Sports", "url": "https://exileracketsports.com", "what": "Racket stringing with online ordering. I string every racket myself." },
+    { "id": "prove", "name": "Prove", "url": "https://www.proveapp.com", "what": "An accountability app I'm building. Prove you did the thing, or pay." },
+    { "id": "actualmormons", "name": "Actual Mormons", "url": "https://actualmormons.com", "what": "Where I write and podcast about Latter-day Saint history and belief." }
+  ]
+}

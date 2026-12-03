@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/hanken-grotesk';
+import '../kit/kit.css';
+import '../styles/site.css';
+import { Image } from 'astro:assets';
+import Seo from '../kit/Seo.astro';
+import Lightbox from '../kit/Lightbox.astro';
+import logo from '../assets/logo.png';
+import site from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const { title, description, jsonLd, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Seo title={title} description={description} jsonLd={jsonLd} noindex={noindex} type="profile" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__brand" href="/" aria-label="Bridger Coburn home">
+        <Image src={logo} alt="" width={42} height={42} loading="eager" />
+        <span>Bridger Coburn</span>
+      </a>
+      <nav class="top__nav" aria-label="Main">
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#coaching">Coaching</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="foot__inner">
+        <span>© {new Date().getFullYear()} Bridger Coburn, {site.location}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </footer>
+    <Lightbox />
+  </body>
+</html>
