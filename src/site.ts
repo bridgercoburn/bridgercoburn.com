@@ -7,7 +7,7 @@ export default {
   themeColor: '#242935',
   // Flip to true on launch day. Until then search engines are asked to stay out.
   launched: false,
-  email: 'bridgercoburn@gmail.com',
+  email: 'bridger@bridgercoburn.com',
   location: 'Syracuse, Utah',
   // Paste your LinkedIn address between the quotes and the button appears.
   linkedin: '',
