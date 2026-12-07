@@ -1,0 +1,5 @@
+# The quiz moved to Actual Mormons. Old links keep working.
+/lds-quiz https://actualmormons.com/quiz/ 301
+/lds-quiz/* https://actualmormons.com/quiz/ 301
+/ldsquiz https://actualmormons.com/quiz/ 301
+/ldsquiz/* https://actualmormons.com/quiz/ 301

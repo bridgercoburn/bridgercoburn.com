@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/jetbrains-mono';
+import '../kit/kit.css';
+import '../styles/site.css';
+import Seo from '../kit/Seo.astro';
+import site from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const { title, description, jsonLd, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Seo title={title} description={description} jsonLd={jsonLd} noindex={noindex} type="profile" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top__brand" href="/" aria-label="Bridger Coburn home">Bridger <b>Coburn</b></a>
+      <nav class="top__nav" aria-label="Main">
+        <a href="/#experience">Experience</a>
+        <a href="/#work">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="foot__inner">
+        <span>© {new Date().getFullYear()} Bridger Coburn</span>
+        <span>{site.location}</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+// A YouTube video that only loads the player after a click, so visitors are
+// not tracked just for opening the page.
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<a class="yt" href={`https://www.youtube.com/watch?v=${id}`} data-yt={id} data-title={title}>
+  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+  <span class="yt__play" aria-hidden="true"></span>
+  <span class="vh">Play video: {title}</span>
+</a>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-yt]');
+    if (!link) return;
+    e.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1`;
+    frame.title = link.dataset.title ?? 'Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.className = 'yt yt--playing';
+    link.replaceWith(frame);
+  });
+</script>

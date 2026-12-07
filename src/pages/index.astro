@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../kit/Photo.astro';
+import Scroller from '../kit/Scroller.astro';
+import data from '../data/experience.json';
+import site from '../site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/og.jpg`,
+  jobTitle: 'Customer Success Manager',
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Syracuse', addressRegion: 'UT', addressCountry: 'US' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Western Governors University' },
+  knowsAbout: [...data.skills, ...data.showcase.map((c) => c.name)],
+  sameAs: [site.linkedin, ...data.projects.map((p) => p.url)].filter(Boolean),
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="hero__photo"><Photo id="hero" eager sizes="100vw" /></div>
+    <div class="wrap hero__copy">
+      <p class="hero__role">Customer Success Manager / {site.location}</p>
+      <h1>Bridger <b>Coburn</b></h1>
+      <p class="lede">Eight years in customer-facing sales and account management, the last two managing a $1.2M book of software accounts. Degree in IT Management.</p>
+      <div class="hero__actions">
+        <a class="btn btn--fill" href="#experience">Experience</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Overview</h2>
+      <p class="lede" style="margin-top:1.25rem">I build lasting client relationships, drive product adoption and find expansion opportunities. I work in Salesforce, HubSpot and modern customer success tooling, and I have hands-on experience in software development, marketing and team leadership.</p>
+      <ul class="metrics">
+        {data.stats.map((s) => <li><b>{s.value}</b><span>{s.label}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="break__photo"><Photo id="break-work" sizes="100vw" /></div>
+    <div class="wrap break__copy">
+      <h2>Retention first</h2>
+      <p class="lede">92% gross retention and 108% net revenue retention, from flagging at-risk accounts in usage data before renewal.</p>
+    </div>
+  </section>
+
+  <section class="band band--light" id="experience">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2>Experience</h2>
+        <p class="lede">Newest first. Select a role for details.</p>
+      </div>
+      <div class="roles">
+        {
+          data.roles.map((role, i) => (
+            <details class="role" open={i === 0}>
+              <summary>
+                <strong>{role.title}</strong>
+                <time>{role.years}</time>
+                <span>{role.where}</span>
+              </summary>
+              <ul>{role.points.map((p) => <li>{p}</li>)}</ul>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="lede" style="margin-top:1.25rem">Beyond client work, I make things. Select one to see examples.</p>
+      <Scroller label="Skills" class="showcase">
+        {
+          data.showcase.map((s) => (
+            <a class="skill-card" href={`/skills/${s.id}/`}>
+              <Photo id={`skill-${s.id}`} alt="" sizes="(min-width: 40rem) 22rem, 78vw" />
+              <span class="skill-card__copy">
+                <strong>{s.name}</strong>
+                <span>{s.short}</span>
+              </span>
+            </a>
+          ))
+        }
+      </Scroller>
+    </div>
+  </section>
+
+  <section class="break">
+    <div class="break__photo"><Photo id="break-court" sizes="100vw" /></div>
+    <div class="wrap break__copy">
+      <h2>Head tennis coach</h2>
+      <p class="lede">I lead the boys and girls varsity programs at Northridge High School: player development, scheduling, travel, fundraising and budget.</p>
+    </div>
+  </section>
+
+  <section class="band band--light" id="strengths">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2>Strengths</h2>
+        <div class="school">
+          <h3>B.S. IT Management</h3>
+          <p>Western Governors University</p>
+        </div>
+      </div>
+      <ul class="skills">{data.skills.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band band--night" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Contact</h2>
+        <p class="lede">Open to Customer Success Manager and Account Manager roles.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--fill" href={`mailto:${site.email}`}>{site.email}</a>
+        {site.linkedin && <a class="btn" href={site.linkedin} rel="me noopener">LinkedIn</a>}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+// Full-screen photo viewer. Any link marked data-zoom opens here.
+---
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img alt="" />
+  <form method="dialog"><button type="submit" aria-label="Close photo">Close</button></form>
+</dialog>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (box) {
+    const img = box.querySelector('img')!;
+    document.addEventListener('click', (e) => {
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-zoom]');
+      if (!link) return;
+      e.preventDefault();
+      img.src = link.href;
+      img.alt = link.querySelector('img')?.alt ?? '';
+      box.showModal();
+    });
+    box.addEventListener('click', (e) => {
+      if (e.target === box) box.close();
+    });
+  }
+</script>

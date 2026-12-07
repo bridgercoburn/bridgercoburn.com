@@ -1,0 +1,70 @@
+---
+// One page per skill in the scroller. The list lives in src/data/experience.json under "showcase".
+// Photos: the card image is skill-<id>.jpg; example photos are skill-<id>-1.jpg, skill-<id>-2.jpg, ...
+import Base from '../../layouts/Base.astro';
+import Photo from '../../kit/Photo.astro';
+import Lightbox from '../../kit/Lightbox.astro';
+import { series } from '../../kit/photos';
+import data from '../../data/experience.json';
+
+export function getStaticPaths() {
+  return data.showcase.map((s) => ({ params: { id: s.id }, props: { skill: s } }));
+}
+
+const { skill } = Astro.props;
+const gallery = series(`skill-${skill.id}`, 3);
+const others = data.showcase.filter((s) => s.id !== skill.id);
+const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+---
+
+<Base title={`${skill.name} | Bridger Coburn`} description={skill.intro}>
+  <section class="band skill-hero">
+    <div class="wrap">
+      <a class="back" href="/#work">← All skills</a>
+      <h1>{skill.name}</h1>
+      <p class="lede" style="margin-top:1.25rem">{skill.intro}</p>
+      <ul class="skill-points">{skill.points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  {
+    skill.showProjects && (
+      <section class="band" id="projects">
+        <div class="wrap">
+          <h2>Sites I've built</h2>
+          <div class="projects">
+            {data.projects.map((p) => (
+              <a class="project" href={p.url}>
+                <div class="project__art"><Photo id={`project-${p.id}`} alt="" sizes="(min-width: 52rem) 55vw, 92vw" /></div>
+                <div class="project__copy">
+                  <h3>{p.name}</h3>
+                  <p>{p.what}</p>
+                  <span>{host(p.url)}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band band--light">
+    <div class="wrap">
+      <h2>Examples</h2>
+      <div class="gallery">
+        {gallery.map((id) => <Photo id={id} alt={`${skill.name} example`} w={1600} h={1200} zoom sizes="(min-width: 60rem) 33vw, 100vw" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night">
+    <div class="wrap">
+      <h2>More skills</h2>
+      <div class="skill-next">
+        {others.map((o) => <a class="btn" href={`/skills/${o.id}/`}>{o.name}</a>)}
+      </div>
+    </div>
+  </section>
+  <Lightbox />
+</Base>

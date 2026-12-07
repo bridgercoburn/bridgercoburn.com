@@ -1,0 +1,43 @@
+---
+// A sideways-scrolling row with back/forward buttons. Put any items inside.
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: cls } = Astro.props;
+---
+
+<div class:list={['scroller', cls]} data-scroller>
+  <div class="scroller__track" tabindex="0" role="region" aria-label={label}>
+    <slot />
+  </div>
+  <div class="scroller__nav">
+    <button type="button" data-dir="-1" aria-label={`Scroll back: ${label}`}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+    <button type="button" data-dir="1" aria-label={`Scroll forward: ${label}`}>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-scroller]').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('.scroller__track')!;
+    const buttons = el.querySelectorAll<HTMLButtonElement>('.scroller__nav button');
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft >= max;
+      el.classList.toggle('scroller--static', max <= 2);
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.85, behavior: 'smooth' });
+      }),
+    );
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

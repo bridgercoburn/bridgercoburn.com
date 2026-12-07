@@ -1,0 +1,44 @@
+---
+// One image slot. Shows the real photo when src/assets/photos/<id>.* exists,
+// otherwise a placeholder labeled with the id and the size to supply.
+import { Image, getImage } from 'astro:assets';
+import { findPhoto, slotDef } from './photos';
+
+interface Props {
+  id: string;
+  alt?: string;
+  w?: number;
+  h?: number;
+  note?: string;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+  zoom?: boolean;
+}
+const { id, class: cls, eager = false, sizes = '(min-width: 60rem) 50vw, 100vw', zoom = false } = Astro.props;
+const def = slotDef(id);
+const w = Astro.props.w ?? def?.w ?? 1600;
+const h = Astro.props.h ?? def?.h ?? 900;
+const alt = Astro.props.alt ?? def?.alt ?? '';
+const note = Astro.props.note ?? def?.note;
+const src = findPhoto(id);
+const big = src && zoom ? await getImage({ src, width: Math.min(src.width, 2400) }) : null;
+---
+
+{
+  src ? (
+    big ? (
+      <a href={big.src} data-zoom class:list={['photo-link', cls]} aria-label={`Enlarge photo: ${alt}`}>
+        <Image src={src} alt={alt} width={w} height={h} fit="cover" layout="constrained" sizes={sizes} class="photo" loading={eager ? 'eager' : 'lazy'} />
+      </a>
+    ) : (
+      <Image src={src} alt={alt} width={w} height={h} fit="cover" layout="constrained" sizes={sizes} class:list={['photo', cls]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+    )
+  ) : (
+    <div class:list={['photo', 'photo--empty', cls]} style={`--ar:${w}/${h}`} role="img" aria-label={`Placeholder for photo: ${alt || id}`}>
+      <span class="photo__id">{id}</span>
+      <span class="photo__size">{w} × {h} px</span>
+      {note && <span class="photo__note">{note}</span>}
+    </div>
+  )
+}

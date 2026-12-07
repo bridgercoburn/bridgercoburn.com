@@ -1,0 +1,169 @@
+---
+// Owner-only list of what the site's forms have received.
+// The password is the ADMIN_TOKEN secret set in Cloudflare. It is kept only
+// in this browser tab and is cleared when the tab closes.
+---
+
+<section class="admin" data-admin>
+  <h1>Form entries</h1>
+  <form class="admin__login" data-admin-login>
+    <label>Admin password <input type="password" name="token" autocomplete="current-password" required /></label>
+    <button type="submit">Show entries</button>
+  </form>
+  <p class="admin__status" data-admin-status role="status"></p>
+  <div class="admin__tools" hidden data-admin-tools>
+    <label>Form <select data-admin-form></select></label>
+    <button type="button" data-admin-csv>Download as spreadsheet (CSV)</button>
+    <button type="button" data-admin-out>Lock</button>
+  </div>
+  <div class="admin__table" data-admin-table></div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-admin]');
+  if (root) {
+    const login = root.querySelector<HTMLFormElement>('[data-admin-login]')!;
+    const status = root.querySelector<HTMLElement>('[data-admin-status]')!;
+    const tools = root.querySelector<HTMLElement>('[data-admin-tools]')!;
+    const pick = root.querySelector<HTMLSelectElement>('[data-admin-form]')!;
+    const table = root.querySelector<HTMLElement>('[data-admin-table]')!;
+    let token = sessionStorage.getItem('admin-token') ?? '';
+
+    const call = (path: string, init: RequestInit = {}) => fetch(path, { ...init, headers: { Authorization: `Bearer ${token}` } });
+
+    const draw = (rows: { id: number; form: string; created_at: string; data: Record<string, string> }[]) => {
+      table.replaceChildren();
+      if (!rows.length) {
+        status.textContent = 'Nothing has come in yet.';
+        return;
+      }
+      status.textContent = `${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}, newest first.`;
+      const keys = [...new Set(rows.flatMap((r) => Object.keys(r.data)))];
+      const el = document.createElement('table');
+      const head = el.createTHead().insertRow();
+      ['Received', ...keys, ''].forEach((k) => {
+        const th = document.createElement('th');
+        th.textContent = k;
+        head.append(th);
+      });
+      const body = el.createTBody();
+      rows.forEach((r) => {
+        const tr = body.insertRow();
+        tr.insertCell().textContent = new Date(r.created_at).toLocaleString();
+        keys.forEach((k) => (tr.insertCell().textContent = r.data[k] ?? ''));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = 'Remove';
+        del.addEventListener('click', async () => {
+          if (del.dataset.armed !== 'yes') {
+            del.dataset.armed = 'yes';
+            del.textContent = 'Click again to remove';
+            return;
+          }
+          await call(`/api/admin/submissions/${r.id}`, { method: 'DELETE' });
+          load();
+        });
+        tr.insertCell().append(del);
+      });
+      table.append(el);
+    };
+
+    const load = async () => {
+      status.textContent = 'Loading';
+      const form = pick.value ? `?form=${encodeURIComponent(pick.value)}` : '';
+      const res = await call(`/api/admin/submissions${form}`);
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        status.textContent = out.error ?? 'Could not load entries.';
+        sessionStorage.removeItem('admin-token');
+        tools.hidden = true;
+        login.hidden = false;
+        return;
+      }
+      sessionStorage.setItem('admin-token', token);
+      login.hidden = true;
+      tools.hidden = false;
+      if (!pick.options.length) {
+        pick.add(new Option('All forms', ''));
+        Object.entries(out.forms as Record<string, string>).forEach(([k, label]) => pick.add(new Option(label, k)));
+      }
+      draw(out.rows);
+    };
+
+    login.addEventListener('submit', (e) => {
+      e.preventDefault();
+      token = String(new FormData(login).get('token') ?? '');
+      login.reset();
+      load();
+    });
+    pick.addEventListener('change', load);
+    root.querySelector('[data-admin-out]')!.addEventListener('click', () => {
+      sessionStorage.removeItem('admin-token');
+      location.reload();
+    });
+    root.querySelector('[data-admin-csv]')!.addEventListener('click', async () => {
+      const form = pick.value ? `&form=${encodeURIComponent(pick.value)}` : '';
+      const res = await call(`/api/admin/submissions?format=csv${form}`);
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(await res.blob());
+      link.download = 'entries.csv';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    if (token) load();
+  }
+</script>
+
+<style>
+  .admin {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    font: 1rem/1.5 ui-sans-serif, system-ui, sans-serif;
+  }
+  .admin h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .admin label {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-right: 0.75rem;
+  }
+  .admin input,
+  .admin select,
+  .admin button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 4px;
+  }
+  .admin__status {
+    margin: 1rem 0;
+    min-height: 1.5rem;
+  }
+  .admin__table {
+    overflow-x: auto;
+  }
+  .admin :global(table) {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9375rem;
+  }
+  .admin :global(th),
+  .admin :global(td) {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    vertical-align: top;
+  }
+  .admin :global(td button) {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8125rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+</style>

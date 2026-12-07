@@ -1,0 +1,83 @@
+{
+  "slots": {
+    "hero": {
+      "w": 2400,
+      "h": 1500,
+      "alt": "Bridger Coburn",
+      "note": "You, full-width and sharp: at a desk, on court, or a clean outdoor portrait with space to one side for text. Landscape."
+    },
+    "portrait": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Bridger Coburn",
+      "note": "Head and shoulders, plain background. Portrait."
+    },
+    "break-work": {
+      "w": 2400,
+      "h": 1350,
+      "alt": "Bridger at work",
+      "note": "You working: laptop, call, whiteboard. Full-width. Landscape."
+    },
+    "break-court": {
+      "w": 2400,
+      "h": 1350,
+      "alt": "Bridger coaching on court",
+      "note": "Coaching or a wide court shot. Full-width. Landscape."
+    },
+    "project-northridge": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "The Northridge Tennis website",
+      "note": "Screenshot of northridgetennis.com. I can fill this in."
+    },
+    "project-exilebrands": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "The Exile Brands website",
+      "note": "Filled with a screenshot."
+    },
+    "project-exileracketsports": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "The Exile Racket Sports website",
+      "note": "Filled with a screenshot."
+    },
+    "project-prove": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "The Prove app",
+      "note": "Filled with a screenshot."
+    },
+    "skill-content-creation": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Content creation",
+      "note": "The card image for Content creation. Portrait (tall). Your best example of this work."
+    },
+    "skill-web-design": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Web design",
+      "note": "The card image for Web design. Portrait (tall). Your best example of this work."
+    },
+    "skill-graphic-design": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Graphic design",
+      "note": "The card image for Graphic design. Portrait (tall). Your best example of this work."
+    },
+    "skill-photography": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Photography",
+      "note": "The card image for Photography. Portrait (tall). Your best example of this work."
+    },
+    "skill-social-media": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Social media",
+      "note": "The card image for Social media. Portrait (tall). Your best example of this work."
+    }
+  },
+  "series": {}
+}
