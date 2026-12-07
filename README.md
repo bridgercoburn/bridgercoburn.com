@@ -1,9 +1,9 @@
 # bridgercoburn.com
 
-Bridger Coburn's portfolio: experience, numbers, projects, coaching and contact, on one page.
+Bridger Coburn's portfolio: experience, numbers, skills, coaching and contact, on one page.
 
 Built with Astro. Hosted on Cloudflare (Worker name `bridgercoburn-com`). Every push to the production
-branch on GitHub is published in about a minute.
+branch (`main`) on GitHub is published in about a minute.
 
 ## Changing things
 
