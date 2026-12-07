@@ -157,5 +157,27 @@
       "url": "https://www.proveapp.com",
       "what": "An accountability app in development. Users prove a task is done or forfeit a stake."
     }
+  ],
+  "creative": [
+    {
+      "name": "Graphic design",
+      "what": "Banners, team graphics, print pieces and video thumbnails."
+    },
+    {
+      "name": "Photography",
+      "what": "Team, sports and portrait photography, edited and ready to publish."
+    },
+    {
+      "name": "Social media",
+      "what": "Running team and brand accounts: planning, posting and growing an audience."
+    },
+    {
+      "name": "Web design",
+      "what": "Designing, building and running fast sites, including every project above."
+    },
+    {
+      "name": "Content creation",
+      "what": "Video, writing and short-form content, from idea to published post."
+    }
   ]
 }

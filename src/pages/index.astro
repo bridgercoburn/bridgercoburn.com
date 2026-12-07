@@ -15,7 +15,7 @@ const jsonLd = {
   description: site.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Syracuse', addressRegion: 'UT', addressCountry: 'US' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Western Governors University' },
-  knowsAbout: data.skills,
+  knowsAbout: [...data.skills, ...data.creative.map((c) => c.name)],
   sameAs: [site.linkedin, ...data.projects.map((p) => p.url)].filter(Boolean),
 };
 ---
@@ -93,6 +93,24 @@ const jsonLd = {
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <section class="band band--light" id="creative">
+    <div class="wrap">
+      <h2>Creative work</h2>
+      <p class="lede" style="margin-top:1.25rem">Alongside client work, I design, shoot and publish for my own brands and the teams I coach.</p>
+      <ul class="creative">
+        {
+          data.creative.map((c, i) => (
+            <li>
+              <span class="creative__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{c.name}</h3>
+              <p>{c.what}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
