@@ -16,3 +16,24 @@ The size is the smallest that still looks sharp, and the shape is what matters m
 | yes | `project-exilebrands` | 1600 × 1000 | Filled with a screenshot. |
 | yes | `project-exileracketsports` | 1600 × 1000 | Filled with a screenshot. |
 | yes | `project-prove` | 1600 × 1000 | Filled with a screenshot. |
+
+## Skills scroller
+
+Each skill on the home page is a tall card that opens its own page. Drop in one photo per card.
+
+| File name | Size (px) | What to use |
+|---|---|---|
+| `skill-content-creation` | 1200 × 1500 | A frame from a video, or you filming. Portrait. |
+| `skill-web-design` | 1200 × 1500 | A site you built, on a phone or laptop. Portrait. |
+| `skill-graphic-design` | 1200 × 1500 | A banner or graphic you designed. Portrait. |
+| `skill-photography` | 1200 × 1500 | Your best photo. Portrait. |
+| `skill-social-media` | 1200 × 1500 | A screenshot of a post or account you run. Portrait. |
+
+## Examples on each skill page
+
+Each skill page has an Examples gallery. Name the files `skill-<name>-1`, `skill-<name>-2` and so on
+(for example `skill-photography-1.jpg`). Add as many as you like; they show in number order and open full screen
+when clicked. Any landscape size works; 1600 × 1200 is ideal.
+
+To add or rename a skill, edit `showcase` in `src/data/experience.json`.
+

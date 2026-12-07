@@ -395,44 +395,83 @@ h3 {
   color: var(--slate);
 }
 
-/* Creative work */
-.creative {
+/* Skills scroller */
+.showcase {
+  margin-top: 3rem;
+  --scroll-item: min(78vw, 22rem);
+  --scroll-gap: 1.25rem;
+}
+.skill-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--paper);
+}
+.skill-card .photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  transition: scale 0.6s;
+}
+.skill-card:hover .photo {
+  scale: 1.04;
+}
+.skill-card__copy {
+  position: absolute;
+  inset: auto 0 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  padding: 3rem 1.25rem 1.25rem;
+  background: linear-gradient(transparent, rgb(26 30 40 / 0.92) 45%);
+}
+.skill-card__copy strong {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.skill-card__copy span {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--mist);
+}
+
+/* Skill detail pages */
+.skill-hero {
+  padding-top: clamp(7rem, 14vw, 10rem);
+}
+.skill-hero .back {
+  display: inline-block;
+  font: 500 0.875rem/1 var(--mono);
+  color: var(--mist);
+  margin-bottom: 1.5rem;
+}
+.skill-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
   margin-top: 3rem;
 }
-.creative > li {
-  padding: 1.5rem 1.25rem 1.75rem;
+.skill-points li {
+  padding: 1.1rem 1.25rem;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-.creative__n {
-  display: block;
-  font: 500 0.875rem / 1 var(--mono);
-  color: var(--steel);
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
 }
-.creative h3 {
-  margin-top: 1.5rem;
-  font-size: 1.125rem;
-  font-weight: 600;
+.gallery .photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
 }
-.creative p {
-  margin-top: 0.6rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--slate);
-}
-@media (max-width: 64rem) {
-  .creative {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 36rem) {
-  .creative {
-    grid-template-columns: 1fr;
-  }
+.skill-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 /* Contact */
@@ -501,7 +540,7 @@ h3 {
       animation-range: entry 0% cover 40%;
     }
     .metrics > li,
-    .creative > li,
+    .skill-card,
     .role {
       animation: fade-in linear both;
       animation-timeline: view();

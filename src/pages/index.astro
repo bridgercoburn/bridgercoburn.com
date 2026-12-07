@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../kit/Photo.astro';
+import Scroller from '../kit/Scroller.astro';
 import data from '../data/experience.json';
 import site from '../site';
 
-const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -15,7 +15,7 @@ const jsonLd = {
   description: site.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Syracuse', addressRegion: 'UT', addressCountry: 'US' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Western Governors University' },
-  knowsAbout: [...data.skills, ...data.creative.map((c) => c.name)],
+  knowsAbout: [...data.skills, ...data.showcase.map((c) => c.name)],
   sameAs: [site.linkedin, ...data.projects.map((p) => p.url)].filter(Boolean),
 };
 ---
@@ -75,42 +75,23 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="band" id="projects">
+  <section class="band" id="work">
     <div class="wrap">
-      <h2>Projects</h2>
-      <p class="lede" style="margin-top:1.25rem">Websites and software I designed, built and run.</p>
-      <div class="projects">
+      <h2>Skills</h2>
+      <p class="lede" style="margin-top:1.25rem">Beyond client work, I make things. Select one to see examples.</p>
+      <Scroller label="Skills" class="showcase">
         {
-          data.projects.map((p) => (
-            <a class="project" href={p.url}>
-              <div class="project__art"><Photo id={`project-${p.id}`} alt="" sizes="(min-width: 52rem) 55vw, 92vw" /></div>
-              <div class="project__copy">
-                <h3>{p.name}</h3>
-                <p>{p.what}</p>
-                <span>{host(p.url)}</span>
-              </div>
+          data.showcase.map((s) => (
+            <a class="skill-card" href={`/skills/${s.id}/`}>
+              <Photo id={`skill-${s.id}`} alt="" sizes="(min-width: 40rem) 22rem, 78vw" />
+              <span class="skill-card__copy">
+                <strong>{s.name}</strong>
+                <span>{s.short}</span>
+              </span>
             </a>
           ))
         }
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--light" id="creative">
-    <div class="wrap">
-      <h2>Creative work</h2>
-      <p class="lede" style="margin-top:1.25rem">Alongside client work, I design, shoot and publish for my own brands and the teams I coach.</p>
-      <ul class="creative">
-        {
-          data.creative.map((c, i) => (
-            <li>
-              <span class="creative__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{c.name}</h3>
-              <p>{c.what}</p>
-            </li>
-          ))
-        }
-      </ul>
+      </Scroller>
     </div>
   </section>
 
@@ -122,10 +103,10 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="band band--light" id="skills">
+  <section class="band band--light" id="strengths">
     <div class="wrap split">
       <div class="split__head">
-        <h2>Skills</h2>
+        <h2>Strengths</h2>
         <div class="school">
           <h3>B.S. IT Management</h3>
           <p>Western Governors University</p>

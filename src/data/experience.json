@@ -158,26 +158,67 @@
       "what": "An accountability app in development. Users prove a task is done or forfeit a stake."
     }
   ],
-  "creative": [
+  "showcase": [
     {
-      "name": "Graphic design",
-      "what": "Banners, team graphics, print pieces and video thumbnails."
-    },
-    {
-      "name": "Photography",
-      "what": "Team, sports and portrait photography, edited and ready to publish."
-    },
-    {
-      "name": "Social media",
-      "what": "Running team and brand accounts: planning, posting and growing an audience."
-    },
-    {
-      "name": "Web design",
-      "what": "Designing, building and running fast sites, including every project above."
-    },
-    {
+      "id": "content-creation",
       "name": "Content creation",
-      "what": "Video, writing and short-form content, from idea to published post."
+      "short": "Video, writing and short-form posts, from idea to published.",
+      "intro": "I plan, shoot, edit and publish content for my own channels and the teams I coach, and keep a steady schedule going.",
+      "points": [
+        "Long-form and short-form video, from script to final edit",
+        "Thumbnails, captions and descriptions written to be found",
+        "A weekly publishing rhythm across several platforms",
+        "Blog posts and written explainers"
+      ]
+    },
+    {
+      "id": "web-design",
+      "name": "Web design",
+      "short": "Fast, simple sites I design, build and run.",
+      "intro": "I design and build websites end to end: layout, copy, photos, hosting and search setup. Each one below is live or close to it.",
+      "points": [
+        "Design and build on modern static-site tools",
+        "Hosting, domains and email on Cloudflare",
+        "Search engine setup, sitemaps and analytics",
+        "Sign-up forms, ordering and payments"
+      ],
+      "showProjects": true
+    },
+    {
+      "id": "graphic-design",
+      "name": "Graphic design",
+      "short": "Banners, team graphics, print pieces and thumbnails.",
+      "intro": "I design the graphics my programs and brands use every day, from print banners to social posts.",
+      "points": [
+        "Team banners, posters and print pieces",
+        "Social media graphics and video thumbnails",
+        "Logos and simple brand kits",
+        "Sponsor and fundraising materials"
+      ]
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "short": "Team, sports and portrait photography.",
+      "intro": "I shoot and edit team, action and portrait photos, ready for print, the web and social media.",
+      "points": [
+        "Team and individual sports photos",
+        "Portraits and headshots",
+        "Editing and color for a consistent look",
+        "Photos delivered sized for web and print"
+      ]
+    },
+    {
+      "id": "social-media",
+      "name": "Social media",
+      "short": "Running accounts: planning, posting and growing an audience.",
+      "intro": "I run social accounts for teams and brands: a content plan, consistent posting and steady growth.",
+      "points": [
+        "Content calendars and posting schedules",
+        "Account setup and branding across platforms",
+        "Writing posts and captions in the brand's voice",
+        "Tracking what works and doing more of it"
+      ]
     }
   ]
 }

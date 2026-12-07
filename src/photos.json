@@ -47,6 +47,36 @@
       "h": 1000,
       "alt": "The Prove app",
       "note": "Filled with a screenshot."
+    },
+    "skill-content-creation": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Content creation",
+      "note": "The card image for Content creation. Portrait (tall). Your best example of this work."
+    },
+    "skill-web-design": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Web design",
+      "note": "The card image for Web design. Portrait (tall). Your best example of this work."
+    },
+    "skill-graphic-design": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Graphic design",
+      "note": "The card image for Graphic design. Portrait (tall). Your best example of this work."
+    },
+    "skill-photography": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Photography",
+      "note": "The card image for Photography. Portrait (tall). Your best example of this work."
+    },
+    "skill-social-media": {
+      "w": 1200,
+      "h": 1500,
+      "alt": "Social media",
+      "note": "The card image for Social media. Portrait (tall). Your best example of this work."
     }
   },
   "series": {}
