@@ -1,0 +1,63 @@
+# Merges Claude's site pull requests automatically once the site builds.
+# Bridger asked for this on Dec 7, 2026 so changes go live without clicking Merge.
+#
+# A PR is merged only when ALL of these are true:
+#   - it targets the production branch (main) and is not a draft
+#   - it comes from a branch in this repo (never a fork) and was opened by the repo owner's account
+#   - it has no "hold" label (add "hold" to any PR to stop it from merging)
+#   - it does not change files in .github/ (changes to this automation always need a manual merge)
+#   - "npm run build" succeeds
+name: Auto-merge
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-merge:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == github.repository_owner &&
+      !contains(github.event.pull_request.labels.*.name, 'hold')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Skip PRs that change .github
+        id: guard
+        run: |
+          files=$(gh api "repos/${{ github.repository }}/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          if echo "$files" | grep -q '^\.github/'; then
+            echo "::notice::This PR changes .github/, so it needs a manual merge."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+        if: steps.guard.outputs.skip != 'true'
+
+      - run: npm run build
+        if: steps.guard.outputs.skip != 'true'
+
+      - name: Merge
+        if: steps.guard.outputs.skip != 'true'
+        run: gh pr merge "$PR" --repo "${{ github.repository }}" --squash --match-head-commit "${{ github.event.pull_request.head.sha }}"
