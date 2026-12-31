@@ -5,8 +5,8 @@ export default {
   description: 'Bridger Coburn is a customer success manager in Utah with eight years in sales and account management. He also coaches varsity tennis and builds software.',
   url: 'https://bridgercoburn.com',
   themeColor: '#242935',
-  // Flip to true on launch day. Until then search engines are asked to stay out.
-  launched: false,
+  // true lets search engines show the site. Set to false to ask them to stay out.
+  launched: true,
   email: 'bridger@bridgercoburn.com',
   location: 'Syracuse, Utah',
   // Paste your LinkedIn address between the quotes and the button appears.
