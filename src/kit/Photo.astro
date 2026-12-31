@@ -1,6 +1,6 @@
 ---
 // One image slot. Shows the real photo when src/assets/photos/<id>.* exists,
-// otherwise a placeholder labeled with the id and the size to supply.
+// otherwise nothing at all, so visitors never see an empty box. The sizes to supply are listed in src/photos.json.
 import { Image, getImage } from 'astro:assets';
 import { findPhoto, slotDef } from './photos';
 
@@ -9,7 +9,6 @@ interface Props {
   alt?: string;
   w?: number;
   h?: number;
-  note?: string;
   class?: string;
   eager?: boolean;
   sizes?: string;
@@ -20,7 +19,6 @@ const def = slotDef(id);
 const w = Astro.props.w ?? def?.w ?? 1600;
 const h = Astro.props.h ?? def?.h ?? 900;
 const alt = Astro.props.alt ?? def?.alt ?? '';
-const note = Astro.props.note ?? def?.note;
 const src = findPhoto(id);
 const big = src && zoom ? await getImage({ src, width: Math.min(src.width, 2400) }) : null;
 ---
@@ -34,11 +32,5 @@ const big = src && zoom ? await getImage({ src, width: Math.min(src.width, 2400)
     ) : (
       <Image src={src} alt={alt} width={w} height={h} fit="cover" layout="constrained" sizes={sizes} class:list={['photo', cls]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
     )
-  ) : (
-    <div class:list={['photo', 'photo--empty', cls]} style={`--ar:${w}/${h}`} role="img" aria-label={`Placeholder for photo: ${alt || id}`}>
-      <span class="photo__id">{id}</span>
-      <span class="photo__size">{w} × {h} px</span>
-      {note && <span class="photo__note">{note}</span>}
-    </div>
-  )
+  ) : null
 }

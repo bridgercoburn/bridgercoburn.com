@@ -28,7 +28,7 @@
       "w": 1600,
       "h": 1000,
       "alt": "The Northridge Tennis website",
-      "note": "Screenshot of northridgetennis.com. I can fill this in."
+      "note": "Filled with a screenshot."
     },
     "project-exilebrands": {
       "w": 1600,
@@ -77,6 +77,36 @@
       "h": 1500,
       "alt": "Social media",
       "note": "The card image for Social media. Portrait (tall). Your best example of this work."
+    },
+    "project-office": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "A 3D office with AI agents at their desks",
+      "note": "Filled with a picture of the project."
+    },
+    "project-ramp": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "Ramp Ball, a phone game",
+      "note": "Filled with a picture of the project."
+    },
+    "project-maze": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "A corn maze at night",
+      "note": "Filled with a picture of the project."
+    },
+    "project-nightgames": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "Night Games",
+      "note": "Filled with a picture of the project."
+    },
+    "project-kingdoms": {
+      "w": 1600,
+      "h": 1000,
+      "alt": "Street Kingdoms",
+      "note": "Filled with a picture of the project."
     }
   },
   "series": {}
