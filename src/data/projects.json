@@ -1,0 +1,65 @@
+{
+  "note": "Everything on the home page under Projects, in this order. 'state' is the honest status shown on the card. No 'url' means no link. Pictures are project-<id>.jpg in src/assets/photos.",
+  "projects": [
+    {
+      "id": "office",
+      "name": "The AI office",
+      "state": "In use, private",
+      "wide": true,
+      "what": "The system I run my companies on. More than thirty AI agents, each with a job, one page that shows me what needs a decision, and a 3D office where I can walk up to any of them and ask what they are working on."
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp Ball",
+      "state": "In testing",
+      "what": "A phone game. The arcade alley roller with eight themes, sixteen balls and head-to-head duels."
+    },
+    {
+      "id": "maze",
+      "name": "The corn maze",
+      "state": "In development",
+      "what": "A first-person horror game in Unreal Engine. A corn maze at night, a lamp, and something that watches the corn move."
+    },
+    {
+      "id": "nightgames",
+      "name": "Night Games",
+      "state": "Playable test",
+      "what": "Ghost in the Graveyard and other backyard games, against bots or with friends on the same Wi-Fi."
+    },
+    {
+      "id": "kingdoms",
+      "name": "Street Kingdoms",
+      "state": "Playable test",
+      "what": "A strategy game on real town maps. Design a hero, build a base and raid your rivals."
+    },
+    {
+      "id": "prove",
+      "name": "Prove",
+      "state": "In development",
+      "what": "An accountability app. Prove a task is done or give up what you put on the line.",
+      "url": "https://www.proveapp.com"
+    },
+    {
+      "id": "northridge",
+      "name": "Northridge Tennis",
+      "state": "Live",
+      "what": "The website and sign-up system for the tennis programs I coach, with rosters, schedules, sponsors and a team store.",
+      "url": "https://northridgetennis.com"
+    },
+    {
+      "id": "exilebrands",
+      "name": "Exile Brands",
+      "state": "Live",
+      "what": "The website for my own company, the parent of my racket, software and branding work.",
+      "url": "https://exilebrands.com",
+      "half": true
+    },
+    {
+      "id": "exileracketsports",
+      "name": "Exile Racket Sports",
+      "state": "Opening soon",
+      "what": "A racket stringing service with online ordering.",
+      "half": true
+    }
+  ]
+}

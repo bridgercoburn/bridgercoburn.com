@@ -241,10 +241,25 @@ h3 {
   background: linear-gradient(0deg, rgb(26 30 40 / 0.9) 0%, rgb(26 30 40 / 0.1) 60%);
 }
 .break__copy {
+  width: 100%;
   padding-bottom: clamp(2.5rem, 7vw, 5rem);
 }
 .break__copy > * + * {
   margin-top: 1rem;
+}
+
+/* No photo yet: the same words on a plain band */
+.break--plain {
+  height: auto;
+  padding-block: clamp(4rem, 10vw, 8rem);
+  background: var(--navy);
+}
+.break--plain::after,
+.break--plain .break__photo {
+  display: none;
+}
+.break--plain .break__copy {
+  padding-bottom: 0;
 }
 
 /* Experience */
@@ -375,6 +390,85 @@ h3 {
   }
 }
 
+/* Project cards on the home page */
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 2.4vw, 2rem);
+  margin-top: 3.5rem;
+}
+@media (min-width: 64rem) {
+  .works {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .works > li {
+    grid-column: span 2;
+  }
+  .works > .works__half {
+    grid-column: span 3;
+  }
+  .works > .works__wide {
+    grid-column: 1 / -1;
+  }
+  .works__wide .work-card {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    align-items: end;
+  }
+  .works__wide .work-card__copy strong {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  }
+}
+.work-card {
+  display: grid;
+  gap: 1.15rem;
+  text-decoration: none;
+  color: inherit;
+}
+.work-card__art {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--night);
+}
+.work-card__art .photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: scale 0.6s;
+}
+a.work-card:hover .photo {
+  scale: 1.03;
+}
+.work-card__copy {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  color: var(--mist);
+  line-height: 1.55;
+}
+.work-card__copy strong {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--paper);
+}
+.work-card__state {
+  font: 500 0.8125rem/1.2 var(--mono);
+  color: var(--paper);
+  border: 1px solid var(--steel);
+  padding: 0.35rem 0.6rem;
+}
+.work-card__url {
+  font: 500 0.875rem/1 var(--mono);
+  color: var(--paper);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.3rem;
+  margin-top: 0.35rem;
+}
+
 /* Skills */
 .skills {
   display: grid;
@@ -433,6 +527,12 @@ h3 {
   font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--mist);
+}
+
+/* A skill without a picture yet is a plain card, never an empty box */
+.skill-card--plain {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(160deg, var(--navy), var(--deep) 70%);
 }
 
 /* Skill detail pages */

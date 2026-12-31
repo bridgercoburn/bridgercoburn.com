@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Photo from '../kit/Photo.astro';
 import Scroller from '../kit/Scroller.astro';
 import data from '../data/experience.json';
+import work from '../data/projects.json';
+import { findPhoto } from '../kit/photos';
 import site from '../site';
 
 const jsonLd = {
@@ -44,7 +46,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="break">
+  <section class:list={['break', !findPhoto('break-work') && 'break--plain']}>
     <div class="break__photo"><Photo id="break-work" sizes="100vw" /></div>
     <div class="wrap break__copy">
       <h2>Retention first</h2>
@@ -75,14 +77,41 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="band" id="work">
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="lede" style="margin-top:1.25rem">What I build outside of client work, and how far along each one is.</p>
+      <ul class="works">
+        {
+          work.projects.map((p) => {
+            const Tag = p.url ? 'a' : 'div';
+            return (
+              <li class:list={[p.wide && 'works__wide', p.half && 'works__half']}>
+                <Tag class="work-card" href={p.url}>
+                  <span class="work-card__art"><Photo id={`project-${p.id}`} alt="" sizes={p.wide ? '(min-width: 64rem) 66vw, 100vw' : '(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw'} /></span>
+                  <span class="work-card__copy">
+                    <span class="work-card__state">{p.state}</span>
+                    <strong>{p.name}</strong>
+                    <span>{p.what}</span>
+                    {p.url && <span class="work-card__url">{new URL(p.url).host.replace(/^www\./, '')}</span>}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--night" id="work">
     <div class="wrap">
       <h2>Skills</h2>
       <p class="lede" style="margin-top:1.25rem">Beyond client work, I make things. Select one to see examples.</p>
       <Scroller label="Skills" class="showcase">
         {
           data.showcase.map((s) => (
-            <a class="skill-card" href={`/skills/${s.id}/`}>
+            <a class:list={['skill-card', !findPhoto(`skill-${s.id}`) && 'skill-card--plain']} href={`/skills/${s.id}/`}>
               <Photo id={`skill-${s.id}`} alt="" sizes="(min-width: 40rem) 22rem, 78vw" />
               <span class="skill-card__copy">
                 <strong>{s.name}</strong>
@@ -95,7 +124,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="break">
+  <section class:list={['break', !findPhoto('break-court') && 'break--plain']}>
     <div class="break__photo"><Photo id="break-court" sizes="100vw" /></div>
     <div class="wrap break__copy">
       <h2>Head tennis coach</h2>
