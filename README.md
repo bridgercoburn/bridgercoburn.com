@@ -28,9 +28,9 @@ Then open the address it prints. `npm run build` makes the finished site in `dis
 
 ## Launch switch
 
-`launched` in `src/site.ts` is `false`, which asks search engines to stay away while the site is
-being reviewed. Set it to `true` on launch day, then submit `https://bridgercoburn.com/sitemap-index.xml`
-in Google Search Console and Bing Webmaster Tools.
+`launched` in `src/site.ts` is `true`, which lets search engines show the site. Set it to `false` to ask
+them to stay away. To speed things up, submit `https://bridgercoburn.com/sitemap-index.xml` in Google Search Console
+and Bing Webmaster Tools.
 
 ## What's where
 
