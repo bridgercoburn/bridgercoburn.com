@@ -9,6 +9,7 @@ branch (`main`) on GitHub is published in about a minute.
 
 - **Jobs, numbers, skills and project cards:** all in `src/data/experience.json`. No employer names, by choice.
 - **Headline and section text:** `src/pages/index.astro`.
+- **Blog posts:** see `BLOG.md`. One file per post in `src/content/blog/`.
 - **LinkedIn button:** paste the address into `src/site.ts` and it appears.
 - **Old quiz links:** `public/_redirects` sends `/lds-quiz` and `/ldsquiz` to actualmormons.com/quiz.
 - **Photos:** see `PHOTOS.md`. Drop a file with the right name into `src/assets/photos/`.

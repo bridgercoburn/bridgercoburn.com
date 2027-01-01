@@ -1,0 +1,35 @@
+---
+// Rows of posts, newest first. Used on the blog page, the home page and under each post.
+import Photo from '../kit/Photo.astro';
+import { longDate, postHref, postPhoto, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  heading?: 'h2' | 'h3';
+}
+const { posts, heading: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="posts">
+  {
+    posts.map((p) => (
+      <li>
+        <a class:list={['post-row', postPhoto(p) && 'post-row--photo']} href={postHref(p)}>
+          <span class="post-row__meta">
+            <time datetime={p.data.date.toISOString().slice(0, 10)}>{longDate(p.data.date)}</time>
+            {p.data.topic && <span>{p.data.topic}</span>}
+          </span>
+          <span class="post-row__copy">
+            <Heading>{p.data.title}</Heading>
+            <span>{p.data.description}</span>
+          </span>
+          {postPhoto(p) && (
+            <span class="post-row__art">
+              <Photo id={`blog-${p.id}`} alt="" w={1600} h={1000} sizes="(min-width: 56rem) 18rem, 92vw" />
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

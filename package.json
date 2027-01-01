@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "post": "node scripts/new-post.mjs",
+    "preview-posts": "SHOW_ALL_POSTS=1 astro build --outDir dist-preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

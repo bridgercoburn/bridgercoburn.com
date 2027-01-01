@@ -17,7 +17,7 @@ const others = data.showcase.filter((s) => s.id !== skill.id);
 const host = (url: string) => new URL(url).host.replace(/^www\./, '');
 ---
 
-<Base title={`${skill.name} | Bridger Coburn`} description={skill.intro}>
+<Base title={skill.name} description={skill.intro}>
   <section class="band skill-hero">
     <div class="wrap">
       <a class="back" href="/#work">← All skills</a>

@@ -37,3 +37,6 @@ when clicked. Any landscape size works; 1600 × 1200 is ideal.
 
 To add or rename a skill, edit `showcase` in `src/data/experience.json`.
 
+## Blog posts
+
+A post's picture is `blog-<file name of the post>`, 1600 × 1000, landscape. Optional.

@@ -4,6 +4,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../kit/kit.css';
 import '../styles/site.css';
 import Seo from '../kit/Seo.astro';
+import { getPosts } from '../lib/posts';
 import site from '../site';
 
 interface Props {
@@ -11,14 +12,19 @@ interface Props {
   description?: string;
   jsonLd?: object | object[];
   noindex?: boolean;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
 }
-const { title, description, jsonLd, noindex } = Astro.props;
+const { title, description, jsonLd, noindex, image, type = 'profile' } = Astro.props;
+// The Blog link and feed show up by themselves with the first post.
+const hasBlog = (await getPosts()).length > 0;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Seo title={title} description={description} jsonLd={jsonLd} noindex={noindex} type="profile" />
+    <Seo title={title} description={description} jsonLd={jsonLd} noindex={noindex} image={image} type={type} />
+    {hasBlog && <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +34,7 @@ const { title, description, jsonLd, noindex } = Astro.props;
         <a href="/#experience">Experience</a>
         <a href="/#projects">Projects</a>
         <a href="/#work">Skills</a>
+        {hasBlog && <a class="top__blog" href="/blog/">Blog</a>}
         <a href="/#contact">Contact</a>
       </nav>
     </header>
