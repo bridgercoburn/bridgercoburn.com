@@ -4,6 +4,7 @@ This repository is public, so a post only goes in after Bridger has said yes to 
 
 1. `npm install` once, then `npm run post -- "The title"`. It makes the file in `src/content/blog/` and picks the next
    Tuesday or Friday that has no post yet.
+   For a Sunday post about automating with Claude, use `npm run post -- --sunday "The title"`. Any other date works too: change `date`.
 2. Write the post under the second `---`. Plain paragraphs. `## Heading`, `> quote`, lists and links work.
 3. Fill in `description`: one or two sentences, 20 to 200 characters. It shows in the list, on Google and when the link is shared.
 4. Want a picture? Save it as `src/assets/photos/blog-<file name>.jpg`, 1600 × 1000 or bigger. It shows in the list, on top
