@@ -1,0 +1,29 @@
+# Puts an approved blog post on the site on its own day.
+# The site only shows a post once its date arrives, and it has to be rebuilt that morning to notice.
+# This looks once a day, and only if a post is due and missing does it ask Cloudflare to rebuild (an empty commit).
+# Off switch: GitHub > Actions > Publish posts > Disable workflow.
+name: Publish posts
+
+on:
+  schedule:
+    - cron: '23 15 * * *' # 8:23 in the morning in Denver, 9:23 in summer
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: |
+          due=$(node scripts/due-posts.mjs)
+          if [ -z "$due" ]; then echo "Nothing is due."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --allow-empty -m "Publish blog post: $(echo $due)"
+          git push

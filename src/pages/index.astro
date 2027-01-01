@@ -5,7 +5,11 @@ import Scroller from '../kit/Scroller.astro';
 import data from '../data/experience.json';
 import work from '../data/projects.json';
 import { findPhoto } from '../kit/photos';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
 import site from '../site';
+
+const posts = (await getPosts()).slice(0, 3);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -103,6 +107,18 @@ const jsonLd = {
       </ul>
     </div>
   </section>
+
+  {
+    posts.length > 0 && (
+      <section class="band band--light" id="blog">
+        <div class="wrap">
+          <h2>Blog</h2>
+          <PostList posts={posts} heading="h3" />
+          <a class="btn" style="margin-top:2.5rem" href="/blog/">All posts</a>
+        </div>
+      </section>
+    )
+  }
 
   <section class="band band--night" id="work">
     <div class="wrap">

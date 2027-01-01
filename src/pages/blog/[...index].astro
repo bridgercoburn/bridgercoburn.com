@@ -1,0 +1,23 @@
+---
+// The blog's front page. It doesn't exist until the first post is up, so nobody lands on an empty page.
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getPosts()).length ? [{ params: { index: undefined } }] : [];
+}
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Bridger Coburn on customer success, the things he builds, and whatever else comes up." type="website">
+  <section class="band page-top">
+    <div class="wrap">
+      <h1><b>Blog</b></h1>
+      <p class="lede" style="margin-top:1.25rem">Customer success, what I’m building, and whatever else comes up.</p>
+    </div>
+  </section>
+  <section class="band band--light">
+    <div class="wrap"><PostList posts={posts} /></div>
+  </section>
+</Base>
