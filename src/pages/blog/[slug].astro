@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 const { post, more } = Astro.props;
 const { Content } = await render(post);
 const photo = postPhoto(post);
-const share = photo ? (await getImage({ src: photo, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
+const share = photo ? (await getImage({ src: photo, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : `/blog/${post.id}.jpg`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -22,7 +22,7 @@ const jsonLd = {
   description: post.data.description,
   datePublished: day(post),
   author: { '@type': 'Person', name: site.name, url: site.url },
-  image: new URL(share ?? '/og.jpg', site.url).href,
+  image: new URL(share, site.url).href,
   mainEntityOfPage: new URL(postHref(post), site.url).href,
 };
 ---
