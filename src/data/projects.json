@@ -57,8 +57,9 @@
     {
       "id": "exileracketsports",
       "name": "Exile Racket Sports",
-      "state": "Opening soon",
+      "state": "Live",
       "what": "A racket stringing service with online ordering.",
+      "url": "https://exileracketsports.com",
       "half": true
     }
   ]
